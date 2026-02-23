@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SERPA SAC</title>
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  background:#f4f4f4;
+}
+
+/* HEADER */
+header{
+  background: linear-gradient(to right, #8B3E00, #2c2e50);
+  color:#ffffff;
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.logo-img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  object-fit:contain;
+  background:#fff;
+  padding:8px;
+}
+
+.titulo-central{
+  flex:1;
+  text-align:center;
+}
+
+.titulo-central h1{
+  font-size:26px;
+  color:#f2c200;
+}
+
+.titulo-central p{
+  font-size:14px;
+  color:#ddd;
+  margin-top:4px;
+  letter-spacing:1px;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+}
+
+nav a:hover{
+  color:#f2c200;
+}
+
+/* SECCIONES */
+.section{
+  display:none;
+  padding:60px 30px;
+}
+
+/* DESCRIPCION SECCION */
+.descripcion-seccion{
+  text-align:center;
+  max-width:800px;
+  margin:0 auto 40px auto;
+  color:#555;
+  font-size:16px;
+  line-height:1.7;
+}
+
+/* INICIO */
+#inicio{
+  position:relative;
+  height:100vh;
+  color:#fff;
+  overflow:hidden;
+  padding:0;
+}
+
+.video-fondo{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-1;
+}
+
+.contenido-inicio{
+  position:relative;
+  z-index:2;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.contenido-inicio h2{
+  font-size:48px;
+  margin-bottom:20px;
+  color:#f2c200;
+}
+
+.contenido-inicio p{
+  font-size:18px;
+  color:#eee;
+  max-width:600px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* CARDS */
+.card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.card h3{
+  padding:15px 15px 5px 15px;
+  color:#2c2e50;
+  font-size:16px;
+}
+
+.card p{
+  padding:0 15px 20px 15px;
+  font-size:14px;
+  color:#555;
+  line-height:1.6;
+}
+
+/* TITULO SECCION */
+.titulo-seccion{
+  text-align:center;
+  margin-bottom:15px;
+  color:#2c2e50;
+  font-size:32px;
+  position:relative;
+}
+
+.titulo-seccion::after{
+  content:'';
+  display:block;
+  width:60px;
+  height:4px;
+  background:#8B3E00;
+  margin:10px auto 0;
+  border-radius:2px;
+}
+
+/* NOSOTROS */
+.nosotros-content{
+  max-width:900px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.nosotros-texto h3{
+  color:#8B3E00;
+  font-size:22px;
+  margin-bottom:15px;
+}
+
+.nosotros-texto p{
+  color:#555;
+  line-height:1.8;
+  margin-bottom:15px;
+}
+
+.nosotros-valores{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.valor-card{
+  background:#fff;
+  border-radius:10px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  border-top:3px solid #8B3E00;
+}
+
+.valor-card .icono{
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.valor-card h4{
+  color:#2c2e50;
+  font-size:15px;
+}
+
+/* CONTACTO */
+.contacto-grid{
+  max-width:900px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+.contacto-info h3{
+  color:#8B3E00;
+  margin-bottom:20px;
+  font-size:20px;
+}
+
+.contacto-item{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.contacto-item .icono{
+  font-size:22px;
+  flex-shrink:0;
+}
+
+.contacto-item p{
+  color:#555;
+  line-height:1.6;
+}
+
+.contacto-item strong{
+  color:#2c2e50;
+  display:block;
+  margin-bottom:2px;
+}
+
+.form-contacto h3{
+  color:#8B3E00;
+  margin-bottom:20px;
+  font-size:20px;
+}
+
+.form-contacto input,
+.form-contacto textarea,
+.form-contacto select{
+  width:100%;
+  padding:12px 15px;
+  margin-bottom:15px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  font-size:14px;
+  color:#333;
+  outline:none;
+  transition:0.3s;
+}
+
+.form-contacto input:focus,
+.form-contacto textarea:focus,
+.form-contacto select:focus{
+  border-color:#8B3E00;
+  box-shadow:0 0 0 3px rgba(139,62,0,0.1);
+}
+
+.form-contacto textarea{
+  height:120px;
+  resize:vertical;
+}
+
+.btn-enviar{
+  background: linear-gradient(to right, #8B3E00, #2c2e50);
+  color:#fff;
+  border:none;
+  padding:14px 30px;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  width:100%;
+  transition:0.3s;
+}
+
+.btn-enviar:hover{
+  opacity:0.9;
+  transform:translateY(-2px);
+}
+
+/* WHATSAPP */
+.whatsapp-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25d366;
+  color:#fff;
+  font-size:24px;
+  padding:15px 18px;
+  border-radius:50%;
+  text-decoration:none;
+  box-shadow:0 4px 10px rgba(0,0,0,0.4);
+  z-index:1000;
+  transition:0.3s;
+}
+
+.whatsapp-btn:hover{
+  background:#128c7e;
+  transform:scale(1.1);
+}
+
+/* FOOTER */
+footer{
+  background:#1f2b38;
+  color:#ccc;
+  text-align:center;
+  padding:25px 20px;
+  margin-top:40px;
+}
+
+footer p{
+  margin-bottom:5px;
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  header{
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+  }
+
+  nav ul{
+    justify-content:center;
+    gap:12px;
+  }
+
+  .contenido-inicio h2{
+    font-size:30px;
+  }
+
+  .nosotros-content,
+  .contacto-grid{
+    grid-template-columns:1fr;
+  }
+
+  .nosotros-valores{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .titulo-seccion{
+    font-size:24px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.jpeg" class="logo-img" alt="Logo SERPA SAC">
+  <div class="titulo-central">
+    <h1>Consultora y Constructora SERPA SAC</h1>
+    <p>Visión &nbsp;·&nbsp; Disciplina &nbsp;·&nbsp; Ejecución</p>
+  </div>
+  <nav>
+    <ul>
+      <li><a onclick="mostrarSeccion('inicio')">Inicio</a></li>
+      <li><a onclick="mostrarSeccion('nosotros')">Nosotros</a></li>
+      <li><a onclick="mostrarSeccion('productos')">Productos</a></li>
+      <li><a onclick="mostrarSeccion('equipos-que-usamos')">Equipos</a></li>
+      <li><a onclick="mostrarSeccion('traslado')">Traslado</a></li>
+      <li><a onclick="mostrarSeccion('contacto')">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- INICIO -->
+<section id="inicio" class="section">
+  <video autoplay muted loop playsinline class="video-fondo">
+    <source src="videos.mp4" type="video/mp4">
+  </video>
+  <div class="contenido-inicio">
+    <h2>VENTA DE AGREGADOS</h2>
+    <p>Soluciones integrales en materiales de construcción para tu obra o proyecto</p>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="section">
+  <h2 class="titulo-seccion">¿Quiénes Somos?</h2>
+  <p class="descripcion-seccion">Conoce a SERPA SAC — nuestra historia, misión y los valores que nos guían.</p>
+
+  <div class="nosotros-content">
+    <div class="nosotros-texto">
+      <h3>Empresa peruana de construcción y agregados</h3>
+      <p>SERPA SAC es una empresa peruana especializada en la consultoría, construcción y venta de agregados para la industria de la construcción. Contamos con equipos modernos de trituración y una flota propia de transporte para garantizar la entrega oportuna de materiales.</p>
+      <p>Trabajamos con los más altos estándares de calidad, comprometidos con la satisfacción de nuestros clientes y el desarrollo sostenible de la región.</p>
+      <p>Atendemos proyectos residenciales, comerciales, industriales y de infraestructura vial en toda la región.</p>
+    </div>
+
+    <div class="nosotros-valores">
+      <div class="valor-card">
+        <div class="icono">🎯</div>
+        <h4>Visión</h4>
+      </div>
+      <div class="valor-card">
+        <div class="icono">💪</div>
+        <h4>Disciplina</h4>
+      </div>
+      <div class="valor-card">
+        <div class="icono">🏗️</div>
+        <h4>Ejecución</h4>
+      </div>
+      <div class="valor-card">
+        <div class="icono">✅</div>
+        <h4>Calidad</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="section">
+  <h2 class="titulo-seccion">Agregados para Construcción</h2>
+  <p class="descripcion-seccion">Todo lo que tu obra necesita — desde agregados finos y gruesos hasta prefabricados de concreto, con la calidad y cantidad que tu proyecto requiere.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREkL1WTdBWnhHNMJya2tr8F_Tni_rgY0U7Ig&s" alt="Hormigón">
+      <h3>Hormigón</h3>
+      <p>Material ideal para estructuras y cimentaciones de alta resistencia.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://canteracentro.com/assets/images/agregados/arenalavada/2.jpg" alt="Arena Gruesa">
+      <h3>Arena Gruesa</h3>
+      <p>Utilizada en mezclas estructurales y trabajos de construcción pesada.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cymchamana.com/wp-content/uploads/2021/09/ARENA-FINA.jpeg" alt="Arena Fina">
+      <h3>Arena Fina</h3>
+      <p>Ideal para acabados, tarrajeo y mezclas finas.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cisamp.com/assets/img/piedra/34.jpg" alt="Piedra Chancada 1/2">
+      <h3>Piedra Chancada 1/2"</h3>
+      <p>Agregado grueso de 12 mm obtenido por trituración de roca. Utilizado en la elaboración de concreto para brindar resistencia, firmeza y durabilidad a las construcciones.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://www.ferropolis.pe/cdn/shop/files/PIEDRA-CHANCADA-1.2-3.4-X-MT3.png?v=1691529753" alt="Piedra Chancada 1/4">
+      <h3>Piedra Chancada 1/4"</h3>
+      <p>Agregado grueso fino de 6 mm. Utilizado en la preparación de concreto, contrapisos y acabados donde se requiere una mezcla más compacta y de mejor terminación superficial.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://d34fyu2ua7aizz.cloudfront.net/images/product/6/large/ts_image_5e6febedd57f94_48206843.jpg" alt="Piedra Chancada 3/4">
+      <h3>Piedra Chancada 3/4"</h3>
+      <p>Agregado grueso de 19 mm para concreto estructural. Proporciona mayor resistencia y estabilidad en columnas, vigas, losas y cimentaciones.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://d34fyu2ua7aizz.cloudfront.net/images/product/6/large/ts_image_5e70232b76a322_86798831.png" alt="Confitillo">
+      <h3>Confitillo</h3>
+      <p>Material granular de 3 a 10 mm. Utilizado en construcción para mejorar la compactación, nivelación y acabado de superficies.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://www.canteraselcerro.com/wp-content/uploads/2019/01/68535b6b-73f1-44c6-adc3-9fcc27ecaf2a.jpg" alt="Canto Rodado">
+      <h3>Piedra de Río / Canto Rodado</h3>
+      <p>Agregado natural de forma redondeada y superficie lisa, originado por la erosión en cauces de ríos. Utilizado en construcción y trabajos decorativos por su resistencia y acabado estético.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://prefabricadoscalytec.com.pe/wp-content/uploads/2024/03/caja-registro-agua-.jpg" alt="Caja Registro Agua">
+      <h3>Caja Registro de Agua</h3>
+      <p>Estructura de concreto o plástico instalada en el sistema de agua potable. Protege y facilita el acceso a conexiones, válvulas y medidores para su control y mantenimiento.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://prefabricadoscalytec.com.pe/wp-content/uploads/2024/03/caja-registro-concreto-desague.jpg" alt="Caja Registro Desagüe">
+      <h3>Caja Registro de Desagüe</h3>
+      <p>Estructura instalada en el sistema de alcantarillado para recibir, conectar y permitir la inspección y limpieza de tuberías de desagüe, evitando obstrucciones.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdnx.jumpseller.com/prefabricados-peniel/image/38098607/resize/1200/1200?1690582240" alt="Poste de Concreto">
+      <h3>Poste de Concreto para Cerco</h3>
+      <p>Elemento estructural prefabricado de concreto armado. Diseñado para sostener cercos de malla, alambre o paneles con resistencia y durabilidad frente a cargas y condiciones climáticas.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://espremix.com.pe/wp-content/uploads/2021/09/construccion-cerco-perimetrico-prefabricado-anta-cusco-7.jpg" alt="Cerco Prefabricado">
+      <h3>Cerco Prefabricado de Concreto</h3>
+      <p>Sistema de cerramiento compuesto por postes y paneles de concreto prefabricados. Ofrece rapidez de instalación, resistencia, seguridad y durabilidad para delimitar y proteger propiedades.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- EQUIPOS -->
+<section id="equipos-que-usamos" class="section">
+  <h2 class="titulo-seccion">Equipos de Trituración</h2>
+  <p class="descripcion-seccion">La trituración es el corazón de toda planta chancadora. Cada equipo cumple una función específica dentro del proceso — desde la reducción primaria de grandes bloques hasta la producción de agregados finos de alta calidad.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://daswell.com/wp-content/uploads/2025/04/jaw-crusher-machine.png" alt="Trituradora de Mandíbula">
+      <h3>Trituradora de Mandíbula</h3>
+      <p>Equipo de trituración primaria. Toma bloques de roca o mineral muy grandes y los reduce a un tamaño manejable para las siguientes etapas del proceso.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://daswell.com/wp-content/uploads/2025/04/Daswell-impact-crusher.png" alt="Trituradora de Impacto">
+      <h3>Trituradora de Impacto</h3>
+      <p>Ideal para materiales de dureza baja a media como caliza, yeso, carbón y concreto reciclado. Produce un producto de forma cúbica uniforme ideal para agregados.</p>
+    </div>
+
+    <div class="card">
+      <img src="http://larevista.aqpsoluciones.com/wp-content/uploads/2018/07/Trituradora-_Cono_Symons.jpg" alt="Trituradora de Cono">
+      <h3>Trituradora de Cono</h3>
+      <p>Ideal para materiales duros y abrasivos como granito, basalto y mineral de hierro. A diferencia de la trituradora de impacto, el cono trabaja con roca muy dura sin desgaste excesivo.</p>
+    </div>
+
+    <div class="card">
+      <img src="http://www.interempresas.net/FotosArtProductos/P177751.jpg" alt="Trituradora de Martillos">
+      <h3>Trituradora de Martillos</h3>
+      <p>Ideal para materiales blandos a medios como caliza, yeso, carbón y clinker de cemento. Alta relación de reducción en una sola etapa, produciendo un producto fino y uniforme.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://en.xcmg.com/es-la/upload/images/2020/06/02/153a3c8cbc114425854730d2b8cb24df.jpg" alt="Trituradora Giratoria">
+      <h3>Trituradora Giratoria</h3>
+      <p>El gigante de la trituración primaria. Diseñada para plantas de gran escala, acepta bloques de hasta 1.5 metros y procesa miles de toneladas por hora de manera continua.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRASLADOS -->
+<section id="traslado" class="section">
+  <h2 class="titulo-seccion">Traslado de Materiales</h2>
+  <p class="descripcion-seccion">Principales vehículos de carga utilizados en obras civiles y plantas chancadoras para el transporte eficiente de materiales de construcción.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://forcenter.cl/img/modelos/147/descripcion/DONGFENG_DF212_PLUS_CABINA_DOBLE_34_TRASERO_PICK_UP_ABIERTO.jpg" alt="Camioneta Pick-up">
+      <h3>Camioneta de Carga (Pick-up)</h3>
+      <p>Capacidad de 0.5 a 1.5 toneladas. Para reparto local y pequeñas cargas. Marcas: Toyota Hilux, Ford Ranger, Mitsubishi L200.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://www.fandosastra.com/segunda-mano-ocasion-usados-used-trucks-trader/volquetes-dump-trucks/volquetedumper-astra-hd9-84-50-euro-6-8x4-tipper-truck-astra-hd9-84-50-euro-6-8x4-1/volquetedumper-astra-hd9-84-50-euro-6-8x4-tipper-truck-astra-hd9-84-50-euro-6-8x4-1-10.jpg" alt="Volquete">
+      <h3>Volquete / Dumper</h3>
+      <p>Tolva basculante para transporte de arena, grava, tierra y escombros. Capacidad de 20 a 35 m³. Ideal para canteras y plantas chancadoras.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://img.freepik.com/fotos-premium/camion-hormigonera-entrega-hormigon-fresco-preparar-vertido-hormigon-cimientos_73110-16076.jpg?w=2000" alt="Camión Hormigonero">
+      <h3>Camión Hormigonero (Mixer)</h3>
+      <p>Transporta concreto premezclado desde la planta hasta la obra. El tambor giratorio mantiene el concreto en movimiento para que no fragüe durante el transporte. Capacidad: 6 a 12 m³ por viaje.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://www.centrodiesel.com.co/wp-content/uploads/2022/11/nhr-estacas.jpg" alt="Camión Baranda">
+      <h3>Camión Baranda / Estacas</h3>
+      <p>Plataforma con laterales desmontables de madera o metal. Ideal para ladrillos, sacos de cemento, madera y materiales variados de construcción.</p>
+    </div>
+
+    <div class="card">
+      <img src="http://redson.pe/wp-content/uploads/2020/10/cual-es-la-mejor-opcion-de-camion-furgon-a-comprar.png" alt="Camión Cisterna">
+      <h3>Camión Cisterna de Agua</h3>
+      <p>Tanque de agua para riego de caminos, control de polvo en plantas y suministro de agua para mezcla de concreto en obra. Capacidad de 5,000 a 20,000 litros.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://www.cmponiente.com/imagenes/productos/carrocerias/furgon-cerrado/furgon-cerrado.jpg" alt="Camión Furgón">
+      <h3>Camión Furgón Cerrado</h3>
+      <p>Caja metálica completamente cerrada. Protege la carga de lluvia, polvo y robo. Ideal para herramientas, equipos eléctricos, cerámicos y materiales sensibles a la humedad.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://img.freepik.com/fotos-premium/camion-volquete-pozo-arena-transporta-arena-extraccion-arena-pozo-abierto-materiales-construccion-naturales_331695-5959.jpg?w=2000" alt="Volquete Fondo Abierto">
+      <h3>Camión Volquete de Fondo Abierto</h3>
+      <p>La base de la tolva se abre hacia abajo. El material cae directamente debajo del camión. Ideal para capas de asfalto, bases granulares y relleno de zanjas y carreteras.</p>
+    </div>
+
+    <div class="card">
+      <img src="http://image.chukouplus.com/upload/C_1937/file/20220521/bdd0a8c39f253ab3b1981fecdff623c9.jpg" alt="HOWO 8x4">
+      <h3>Camión Benne HOWO 8x4</h3>
+      <p>Volquete de alta capacidad con tolva de acero Hardox. Soporta hasta 25 toneladas de carga, ideal para minería y plantas chancadoras. Motor de 340 a 430 HP con caja de 12 velocidades.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="section">
+  <h2 class="titulo-seccion">Contáctanos</h2>
+  <p class="descripcion-seccion">Estamos listos para atender tu proyecto. Escríbenos o llámanos y te asesoramos sin compromiso.</p>
+
+  <div class="contacto-grid">
+
+    <div class="contacto-info">
+      <h3>Información de contacto</h3>
+
+      <div class="contacto-item">
+        <span class="icono">📍</span>
+        <p><strong>Dirección</strong>Perú</p>
+      </div>
+
+      <div class="contacto-item">
+        <span class="icono">📞</span>
+        <p><strong>Teléfono / WhatsApp</strong>+51 951785785</p>
+      </div>
+
+      <div class="contacto-item">
+        <span class="icono">📧</span>
+        <p><strong>Correo electrónico</strong>contacto@serpasac.com</p>
+      </div>
+
+      <div class="contacto-item">
+        <span class="icono">🕐</span>
+        <p><strong>Horario de atención</strong>Lunes a Sábado: 8:00 am – 6:00 pm</p>
+      </div>
+
+      <div class="contacto-item">
+        <span class="icono">🏗️</span>
+        <p><strong>Servicios</strong>Venta de agregados, alquiler de equipos de trituración y transporte de materiales de construcción.</p>
+      </div>
+    </div>
+
+    <div class="form-contacto">
+      <h3>Envíanos un mensaje</h3>
+      <input type="text" placeholder="Tu nombre completo">
+      <input type="tel" placeholder="Tu número de teléfono">
+      <input type="email" placeholder="Tu correo electrónico">
+      <select>
+        <option value="" disabled selected>¿Qué producto necesitas?</option>
+        <option>Arena Fina / Arena Gruesa</option>
+        <option>Piedra Chancada</option>
+        <option>Hormigón</option>
+        <option>Confitillo / Canto Rodado</option>
+        <option>Prefabricados de Concreto</option>
+        <option>Alquiler de Equipos</option>
+        <option>Transporte de Materiales</option>
+        <option>Otro</option>
+      </select>
+      <textarea placeholder="Cuéntanos sobre tu proyecto o consulta..."></textarea>
+      <button class="btn-enviar" onclick="enviarWhatsApp()">📲 Enviar por WhatsApp</button>
+    </div>
+
+  </div>
+</section>
+
+<a href="https://wa.me/51951785785" class="whatsapp-btn" target="_blank" title="Contactar por WhatsApp">💬</a>
+
+<footer>
+  <p>&copy; 2026 SERPA SAC — Consultora y Constructora</p>
+  <p style="margin-top:5px; font-size:12px;">Visión · Disciplina · Ejecución</p>
+</footer>
+
+<script>
+function mostrarSeccion(id){
+  document.querySelectorAll('.section').forEach(sec => sec.style.display = 'none');
+  const seccion = document.getElementById(id);
+  if(seccion){
+    seccion.style.display = 'block';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+}
+
+function enviarWhatsApp(){
+  const nombre = document.querySelectorAll('.form-contacto input')[0].value;
+  const telefono = document.querySelectorAll('.form-contacto input')[1].value;
+  const producto = document.querySelector('.form-contacto select').value;
+  const mensaje = document.querySelector('.form-contacto textarea').value;
+
+  if(!nombre || !mensaje){
+    alert('Por favor completa al menos tu nombre y mensaje.');
+    return;
+  }
+
+  const texto = `Hola SERPA SAC! Mi nombre es ${nombre}. Teléfono: ${telefono}. Producto de interés: ${producto}. Mensaje: ${mensaje}`;
+  const url = `https://wa.me/51951785785?text=${encodeURIComponent(texto)}`;
+  window.open(url, '_blank');
+}
+
+mostrarSeccion('inicio');
+</script>
+
+</body>
+</html>

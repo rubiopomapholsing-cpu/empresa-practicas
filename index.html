@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SERPA SAC</title>
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  background:#f4f4f4;
+}
+
+/* HEADER */
+header{
+  background: linear-gradient(to right, #8B3E00, #2c2e50);
+  color:#ffffff;
+  padding:20px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo-img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  object-fit:contain;
+  background:#fff;
+  padding:8px;
+}
+
+.titulo-central{
+  flex:1;
+  text-align:center;
+}
+
+.titulo-central h1{
+  font-size:26px;
+  color:#f2c200;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+nav a:hover{
+  color:#f2c200;
+}
+
+/* SECCIONES */
+.section{
+  display:none;
+  padding:60px 30px;
+}
+
+/* INICIO */
+#inicio{
+  position:relative;
+  height:100vh;
+  color:#fff;
+  overflow:hidden;
+}
+
+#inicio::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:120px;
+  background:#8B3E00;
+  z-index:1;
+}
+
+.video-fondo{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-1;
+}
+
+.contenido-inicio{
+  position:relative;
+  z-index:2;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.contenido-inicio h2{
+  font-size:48px;
+  margin-bottom:20px;
+  color:#f2c200;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* CARDS */
+.card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.card h3{
+  padding:15px 15px 5px 15px;
+  color:#2c2e50;
+}
+
+.card p{
+  padding:0 15px 20px 15px;
+  font-size:14px;
+  color:#555;
+}
+
+/* WHATSAPP */
+.whatsapp-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25d366;
+  color:#fff;
+  font-size:24px;
+  padding:15px 18px;
+  border-radius:50%;
+  text-decoration:none;
+  box-shadow:0 4px 10px rgba(0,0,0,0.4);
+  z-index:1000;
+  transition:0.3s;
+}
+
+.whatsapp-btn:hover{
+  background:#128c7e;
+  transform:scale(1.1);
+}
+
+/* FOOTER */
+footer{
+  background:#1f2b38;
+  color:#ccc;
+  text-align:center;
+  padding:20px;
+  margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.jpeg" class="logo-img">
+  <div class="titulo-central">
+    <h1>Consultora y Constructora SERPA SAC</h1>
+    <p>Visión,  Diciplina,  Ejecución</p>
+  </div>
+  <nav>
+    <ul>
+      <li><a onclick="mostrarSeccion('inicio')">Inicio</a></li>
+      <li><a onclick="mostrarSeccion('productos')">Productos</a></li>
+      <li><a onclick="mostrarSeccion('equipos que usamos')">Equipos que usamos</a></li>
+      <li><a onclick="mostrarSeccion('traslado')">traslado</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- INICIO -->
+<section id="inicio" class="section">
+  <video autoplay muted loop playsinline class="video-fondo">
+    <source src="videos.mp4" type="video/mp4">
+  </video>
+
+  <div class="contenido-inicio">
+    <h2>VENTA DE AGREGADOS</h2>
+    <p>Soluciones integrales en materiales de construcción</p>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="section">
+  <h2 style="text-align:center;margin-bottom:40px;">Agregados para Construcción</h2>
+  <H3>Todo lo que tu obra necesita — desde agregados finos y gruesos hasta prefabricados de concreto,
+     con la calidad y cantidad que tu proyecto requiere.</H3>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREkL1WTdBWnhHNMJya2tr8F_Tni_rgY0U7Ig&s">
+      <h3>Hormigón</h3>
+      <p>Material ideal para estructuras y cimentaciones de alta resistencia.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://canteracentro.com/assets/images/agregados/arenalavada/2.jpg">
+      <h3>Arena Gruesa</h3>
+      <p>Utilizada en mezclas estructurales y trabajos de construcción pesada.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cymchamana.com/wp-content/uploads/2021/09/ARENA-FINA.jpeg">
+      <h3>Arena Fina</h3>
+      <p>Ideal para acabados, tarrajeo y mezclas finas.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cisamp.com/assets/img/piedra/34.jpg">
+      <h3>Piedra Chancada 1/2</h3>
+      <p>es un agregado grueso obtenido mediante la trituración de roca, 
+        con un tamaño aproximado de 12 milímetros, utilizado principalmente
+         en la elaboración de concreto para brindar resistencia, firmeza y durabilidad a las construcciones.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://www.ferropolis.pe/cdn/shop/files/PIEDRA-CHANCADA-1.2-3.4-X-MT3.png?v=1691529753">
+      <h3>Piedra chancada 1/4</h3>
+      <p>es un agregado grueso fino obtenido por la trituración de roca, con un tamaño
+         aproximado de 6 milímetros, utilizado principalmente en la preparación de concreto, 
+        contrapisos y acabados donde se requiere una mezcla más compacta y de mejor terminación superficial.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://d34fyu2ua7aizz.cloudfront.net/images/product/6/large/ts_image_5e6febedd57f94_48206843.jpg">
+      <h3>piedra chancada 3/4</h3>
+      <p>es un agregado grueso obtenido mediante la trituración de roca, con un tamaño aproximado de 19 milímetros,
+         utilizado principalmente en la elaboración de concreto 
+        estructural para proporcionar mayor resistencia y estabilidad en elementos como columnas, vigas, losas y cimentaciones..</p>
+    </div>
+
+    <div class="card">
+      <img src="https://d34fyu2ua7aizz.cloudfront.net/images/product/6/large/ts_image_5e70232b76a322_86798831.png">
+      <h3>agregado Confitillo</h3>
+      <p>es un material granular compuesto por pequeñas piedras trituradas de tamaño reducido (generalmente entre 3 mm y 10 mm), 
+        utilizado en la construcción para mejorar la compactación, nivelación y acabado de superficies.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://www.canteraselcerro.com/wp-content/uploads/2019/01/68535b6b-73f1-44c6-adc3-9fcc27ecaf2a.jpg">
+      <h3>piedra de rio canto rodado</h3>
+      <p>La piedra de río o canto rodado es un agregado natural de forma redondeada y superficie lisa, 
+        originado por la erosión y el desgaste de las rocas en el cauce de los ríos, 
+        utilizado en la construcción y en trabajos decorativos por su resistencia y acabado estético.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://prefabricadoscalytec.com.pe/wp-content/uploads/2024/03/caja-registro-agua-.jpg">
+      <h3>Caja registro de agua</h3>
+      <p>es una estructura pequeña, generalmente de concreto o plástico, instalada en el sistema de abastecimiento de agua potable, 
+        cuya función es proteger, 
+        alojar y facilitar el acceso a las conexiones, válvulas o medidores para su control, inspección y mantenimiento.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://prefabricadoscalytec.com.pe/wp-content/uploads/2024/03/caja-registro-concreto-desague.jpg">
+      <h3>Caja registro de desagüe</h3>
+      <p>La caja de registro de desagüe es una estructura de concreto, PVC o material
+         similar, instalada en el sistema de alcantarillado, cuya función es recibir, conectar y permitir la inspección y 
+        limpieza de las tuberías de desagüe, facilitando el mantenimiento y evitando obstrucciones.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdnx.jumpseller.com/prefabricados-peniel/image/38098607/resize/1200/1200?1690582240">
+      <h3>Poste de concreto para cerco</h3>
+      <p>El poste de concreto para cerco es un elemento estructural prefabricado, 
+        elaborado con concreto armado, diseñado para sostener y dar soporte a cercos de malla, 
+        alambre o paneles, proporcionando resistencia, estabilidad y durabilidad frente a cargas y condiciones climáticas.</p>
+    </div>
+
+     <div class="card">
+      <img src="https://espremix.com.pe/wp-content/uploads/2021/09/construccion-cerco-perimetrico-prefabricado-anta-cusco-7.jpg">
+      <h3>Cerco prefabricado de concreto</h3>
+      <p>El cerco prefabricado de concreto es un sistema de cerramiento compuesto por postes y paneles de
+         concreto fabricados previamente, diseñado para delimitar y
+         proteger terrenos o propiedades, ofreciendo rapidez de instalación, resistencia, seguridad y durabilidad.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- EQUIPOS -->
+<section id="equipos que usamos" class="section">
+  <h2 style="text-align:center;margin-bottom:40px;">Equipos de Trituración</h2>
+  <h2>La trituración es el corazón de toda planta chancadora. Cada equipo cumple una 
+    función específica dentro del proceso — desde la reducción primaria de grandes bloques hasta la 
+    producción de agregados finos de alta calidad.</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://daswell.com/wp-content/uploads/2025/04/jaw-crusher-machine.png">
+      <h3>Trituradora de Mandíbula</h3>
+      <p>Su función principal es la reducción primaria de tamaño — toma bloques de roca o mineral muy grandes y los 
+        reduce a un tamaño manejable para las siguientes etapas del proceso.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://daswell.com/wp-content/uploads/2025/04/Daswell-impact-crusher.png">
+      <h3>Trituradora de Impacto</h3>
+      <p>Ideal para materiales de dureza baja a media como caliza, yeso, carbón, sal, concreto reciclado, asfalto y roca fosfática.
+         No es recomendable
+         para materiales muy duros y abrasivos como granito o cuarcita, ya que desgasta rápido las piezas.</p>
+    </div>
+
+    <div class="card">
+      <img src="http://larevista.aqpsoluciones.com/wp-content/uploads/2018/07/Trituradora-_Cono_Symons.jpg">
+      <h3>Trituradora de cono</h3>
+      <p>Ideal para materiales duros y abrasivos como granito, basalto, cuarcita, mineral de hierro, cobre, oro y pórfido.
+         A diferencia de la trituradora de impacto, el cono sí puede trabajar con roca muy dura sin desgaste excesivo.</p>
+    </div>
+
+    <div class="card">
+      <img src="http://www.interempresas.net/FotosArtProductos/P177751.jpg">
+      <h3>Trituradora de Martillos</h3>
+      <p>Ideal para materiales blandos a medios como caliza, yeso, carbón, sal, clinker de cemento, 
+        ladrillos, cerámica, madera, granos agrícolas y residuos orgánicos. 
+        No es recomendable para materiales muy duros, húmedos o con alto contenido de arcilla.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://en.xcmg.com/es-la/upload/images/2020/06/02/153a3c8cbc114425854730d2b8cb24df.jpg">
+      <h3>Trituradora de giratoria</h3>
+      <p>Diseñada para los materiales más duros y abrasivos como granito, basalto, mineral de hierro, cobre, oro, molibdeno, pórfido y cuarcita. 
+        Acepta bloques de roca extremadamente grandes, de hasta 1.5 metros en algunos modelos.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- traslados-->
+ <section id="traslado" class="section">
+  <h2 style="text-align: center;margin-bottom:40px;">Traslados</h2>
+  <H2>Principales vehículos de carga utilizados en obras civiles, plantas chancadoras  para el transporte eficiente de materiales.</H2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://forcenter.cl/img/modelos/147/descripcion/DONGFENG_DF212_PLUS_CABINA_DOBLE_34_TRASERO_PICK_UP_ABIERTO.jpg">
+      <h3>Camioneta de carga (pick-up)</h3>
+      <p>Capacidad de 0.5 a 1.5 toneladas</p>
+      <p>Para reparto local y pequeñas cargas</p>
+      <p>Marcas: Toyota Hilux, Ford Ranger, Mitsubishi L200</p>
+    </div>
+
+    <div class="card">
+      <img src="https://www.fandosastra.com/segunda-mano-ocasion-usados-used-trucks-trader/volquetes-dump-trucks/volquetedumper-astra-hd9-84-50-euro-6-8x4-tipper-truck-astra-hd9-84-50-euro-6-8x4-1/volquetedumper-astra-hd9-84-50-euro-6-8x4-tipper-truck-astra-hd9-84-50-euro-6-8x4-1-10.jpg">
+      <h3>VOLQUETE / DUMPER</h3>
+      <p>Mayor capacidad, 20 a 35 m³, para canteras y plantas</p>
+      </div>
+
+      <div class="card">
+      <img src="https://img.freepik.com/fotos-premium/camion-hormigonera-entrega-hormigon-fresco-preparar-vertido-hormigon-cimientos_73110-16076.jpg?w=2000">
+      <h3>CAMIÓN HORMIGONERO</h3>
+        <p>Transporta concreto premezclado desde la planta hasta la obra.
+           El tambor giratorio mantiene el concreto en movimiento para que no fragüe durante el transporte.</p>
+           <p>Capacidad: 6 a 12 m³ por viaje</p>
+      </div>
+
+      <div class="card">
+      <img src="https://www.centrodiesel.com.co/wp-content/uploads/2022/11/nhr-estacas.jpg">
+      <h3> CAMIÓN BARANDA / ESTACAS</h3>
+      <p>Mayor capacidad, 20 a 35 m³, para canteras y plantas</p>
+      </div>
+
+      <div class="card">
+      <img src="http://redson.pe/wp-content/uploads/2020/10/cual-es-la-mejor-opcion-de-camion-furgon-a-comprar.png">
+      <h3>VOLQUETE / DUMPER</h3>
+      <p>Mayor capacidad, 20 a 35 m³, para canteras y plantas</p>
+      </div>
+
+      <div class="card">
+      <img src="https://www.cmponiente.com/imagenes/productos/carrocerias/furgon-cerrado/furgon-cerrado.jpg">
+      <h3>CAMIÓN FURGÓN CERRADO</h3>
+      <p>Caja metálica completamente cerrada. Protege la carga de lluvia, polvo y robo.</p>
+      <p>Usos: herramientas, equipos eléctricos, materiales de acabado, cerámicos, sanitarios, materiales sensibles a la humedad</p>
+      </div>
+
+      <div class="card">
+      <img src="https://img.freepik.com/fotos-premium/camion-volquete-pozo-arena-transporta-arena-extraccion-arena-pozo-abierto-materiales-construccion-naturales_331695-5959.jpg?w=2000">
+      <h3>CAMIÓN VOLQUETE DE FONDO ABIERTO</h3>
+      <p>Usos: capas de asfalto, bases granulares, material de relleno en zanjas y carreteras</p>
+      </div>
+
+      <div class="card">
+      <img src="http://image.chukouplus.com/upload/C_1937/file/20220521/bdd0a8c39f253ab3b1981fecdff623c9.jpg">
+      <h3>CAMION BENNE HOWO 8X4</h3>
+      <p>El material cae o es depositado en la tolva de acero Hardox. La tolva aguanta el impacto de
+         piedras y material pesado gracias a su acero de alta resistencia. El operador controla el peso
+          mediante la suspensión y no debe sobrecargar más allá de las 25 toneladas para no dañar ejes y neumáticos.
+         Una cargada típica toma entre 3 a 8 minutos dependiendo del equipo que carga.</p>
+      </div>
+
+
+  </div>
+ </section>
+
+
+<a href="https://wa.me/51928599171" class="whatsapp-btn" target="_blank">📞</a>
+
+<footer>
+  &copy; 2026 SERPA SAC - Todos los derechos reservados
+</footer>
+
+<script>
+function mostrarSeccion(id){
+  document.querySelectorAll('.section').forEach(sec=>sec.style.display='none');
+  document.getElementById(id).style.display='block';
+}
+mostrarSeccion('inicio');
+</script>
+
+</body>
+</html>

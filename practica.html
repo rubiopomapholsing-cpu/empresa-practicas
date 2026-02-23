@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materiales de Trituración</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f2f2f2;
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:40px;
+    color:#1a2a3a;
+}
+
+/* GRID 3x3 */
+.grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:25px;
+}
+
+/* CARD */
+.card{
+    position:relative;
+    overflow:hidden;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    display:block;
+    transition:0.4s;
+}
+
+/* OSCURECER IMAGEN */
+.card::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.35);
+}
+
+/* TEXTO CENTRADO */
+.card h2{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    font-size:24px;
+    text-align:center;
+    z-index:2;
+}
+
+/* EFECTO HOVER */
+.card:hover img{
+    transform:scale(1.1);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:600px){
+    .grid{
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Materiales de Trituración</h1>
+
+<div class="grid">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1581091012184-5caa43b84f0b">
+        <h2>Piedra de Río</h2>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231">
+        <h2>Basalto</h2>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1581091870627-3c6f4f50aee4">
+        <h2>Caliza</h2>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1581091014534-8988b88c65b6">
+        <h2>Granito</h2>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+        <h2>Gravilla</h2>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1590080877777-95c8f3e29e1a">
+        <h2>Cuarzo</h2>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96">
+        <h2>Dolomita</h2>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1561488117-6a7c8c6b98c6">
+        <h2>Mármol</h2>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1581093588401-22f12c1f1a6b">
+        <h2>Andesita</h2>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -280,6 +280,15 @@ nav a:hover{
   margin-bottom:2px;
 }
 
+.contacto-item a{
+  color:#8B3E00;
+  text-decoration:none;
+}
+
+.contacto-item a:hover{
+  text-decoration:underline;
+}
+
 .form-contacto h3{
   color:#8B3E00;
   margin-bottom:20px;
@@ -396,6 +405,31 @@ footer p{
   }
 }
 
+/* VALORES - BOTONES */
+.descripcion-valor {
+  display: none;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+.btn-valor {
+  margin-top: 10px;
+  padding: 6px 16px;
+  background-color: #8B3E00;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: background 0.3s;
+}
+
+.btn-valor:hover {
+  background-color: #6a2f00;
+}
+
 </style>
 </head>
 
@@ -437,29 +471,48 @@ footer p{
 
   <div class="nosotros-content">
     <div class="nosotros-texto">
-      <h3>Empresa peruana de construcción y agregados</h3>
-      <p>SERPA SAC es una empresa peruana especializada en la consultoría, construcción y venta de agregados para la industria de la construcción. Contamos con equipos modernos de trituración y una flota propia de transporte para garantizar la entrega oportuna de materiales.</p>
-      <p>Trabajamos con los más altos estándares de calidad, comprometidos con la satisfacción de nuestros clientes y el desarrollo sostenible de la región.</p>
-      <p>Atendemos proyectos residenciales, comerciales, industriales y de infraestructura vial en toda la región.</p>
+      <h3>Empresa peruana que brinda servicios de consultora, construcción y suministros de materiales</h3>
+      <p>SERPA SAC es una empresa consultora, constructora proveedora de bienes y 
+         servicios, creada para contribuir al desarrollo del país, ejecutando obras civiles, proyectos y servicios, por un grupo de profesionales eficientes.</p>
+
+      <p>Cubre la selección de contratistas, preparación de documentos, programación, 
+         contratación de obras, ingeniería de campo, supervisión e inspección de los 
+         trabajos y gestión de apoyo logístico.</p>
+
+      <p>Comprometidos íntegramente con brindar un servicio de calidad con la única 
+         meta que el cliente quede 100% satisfecho.</p>
     </div>
 
     <div class="nosotros-valores">
+
       <div class="valor-card">
         <div class="icono">🎯</div>
         <h4>Visión</h4>
+        <button class="btn-valor" onclick="toggleValor(this)">Ver más</button>
+        <p class="descripcion-valor">Nos proyectamos hacia el futuro con metas claras, liderando el sector de la construcción con innovación y compromiso.</p>
       </div>
+
       <div class="valor-card">
         <div class="icono">💪</div>
         <h4>Disciplina</h4>
+        <button class="btn-valor" onclick="toggleValor(this)">Ver más</button>
+        <p class="descripcion-valor">Trabajamos con constancia y rigor en cada proyecto, cumpliendo plazos y estándares con total responsabilidad.</p>
       </div>
+
       <div class="valor-card">
         <div class="icono">🏗️</div>
         <h4>Ejecución</h4>
+        <button class="btn-valor" onclick="toggleValor(this)">Ver más</button>
+        <p class="descripcion-valor">Transformamos los planes en realidad con eficiencia operativa y un equipo altamente capacitado.</p>
       </div>
+
       <div class="valor-card">
         <div class="icono">✅</div>
         <h4>Calidad</h4>
+        <button class="btn-valor" onclick="toggleValor(this)">Ver más</button>
+        <p class="descripcion-valor">Garantizamos resultados que superan las expectativas, aplicando los más altos estándares en cada obra.</p>
       </div>
+
     </div>
   </div>
 </section>
@@ -571,18 +624,6 @@ footer p{
       <p>Ideal para materiales duros y abrasivos como granito, basalto y mineral de hierro. A diferencia de la trituradora de impacto, el cono trabaja con roca muy dura sin desgaste excesivo.</p>
     </div>
 
-    <div class="card">
-      <img src="http://www.interempresas.net/FotosArtProductos/P177751.jpg" alt="Trituradora de Martillos">
-      <h3>Trituradora de Martillos</h3>
-      <p>Ideal para materiales blandos a medios como caliza, yeso, carbón y clinker de cemento. Alta relación de reducción en una sola etapa, produciendo un producto fino y uniforme.</p>
-    </div>
-
-    <div class="card">
-      <img src="https://en.xcmg.com/es-la/upload/images/2020/06/02/153a3c8cbc114425854730d2b8cb24df.jpg" alt="Trituradora Giratoria">
-      <h3>Trituradora Giratoria</h3>
-      <p>El gigante de la trituración primaria. Diseñada para plantas de gran escala, acepta bloques de hasta 1.5 metros y procesa miles de toneladas por hora de manera continua.</p>
-    </div>
-
   </div>
 </section>
 
@@ -594,7 +635,7 @@ footer p{
   <div class="grid">
 
     <div class="card">
-      <img src="https://forcenter.cl/img/modelos/147/descripcion/DONGFENG_DF212_PLUS_CABINA_DOBLE_34_TRASERO_PICK_UP_ABIERTO.jpg" alt="Camioneta Pick-up">
+      <img src="https://elcomercio.pe/resizer/v2/T47S3S3WUJDC7OHHEMA7KOX5UI.jpg?auth=2acd40677eab61dab6dfc172bc08044953f4aee13c44adc49d27425c317bb625&width=980&height=603&quality=75&smart=true" alt="Camioneta Pick-up">
       <h3>Camioneta de Carga (Pick-up)</h3>
       <p>Capacidad de 0.5 a 1.5 toneladas. Para reparto local y pequeñas cargas. Marcas: Toyota Hilux, Ford Ranger, Mitsubishi L200.</p>
     </div>
@@ -609,24 +650,6 @@ footer p{
       <img src="https://img.freepik.com/fotos-premium/camion-hormigonera-entrega-hormigon-fresco-preparar-vertido-hormigon-cimientos_73110-16076.jpg?w=2000" alt="Camión Hormigonero">
       <h3>Camión Hormigonero (Mixer)</h3>
       <p>Transporta concreto premezclado desde la planta hasta la obra. El tambor giratorio mantiene el concreto en movimiento para que no fragüe durante el transporte. Capacidad: 6 a 12 m³ por viaje.</p>
-    </div>
-
-    <div class="card">
-      <img src="https://www.centrodiesel.com.co/wp-content/uploads/2022/11/nhr-estacas.jpg" alt="Camión Baranda">
-      <h3>Camión Baranda / Estacas</h3>
-      <p>Plataforma con laterales desmontables de madera o metal. Ideal para ladrillos, sacos de cemento, madera y materiales variados de construcción.</p>
-    </div>
-
-    <div class="card">
-      <img src="http://redson.pe/wp-content/uploads/2020/10/cual-es-la-mejor-opcion-de-camion-furgon-a-comprar.png" alt="Camión Cisterna">
-      <h3>Camión Cisterna de Agua</h3>
-      <p>Tanque de agua para riego de caminos, control de polvo en plantas y suministro de agua para mezcla de concreto en obra. Capacidad de 5,000 a 20,000 litros.</p>
-    </div>
-
-    <div class="card">
-      <img src="https://www.cmponiente.com/imagenes/productos/carrocerias/furgon-cerrado/furgon-cerrado.jpg" alt="Camión Furgón">
-      <h3>Camión Furgón Cerrado</h3>
-      <p>Caja metálica completamente cerrada. Protege la carga de lluvia, polvo y robo. Ideal para herramientas, equipos eléctricos, cerámicos y materiales sensibles a la humedad.</p>
     </div>
 
     <div class="card">
@@ -656,17 +679,24 @@ footer p{
 
       <div class="contacto-item">
         <span class="icono">📍</span>
-        <p><strong>Dirección</strong>Perú</p>
+        <div>
+          <p><strong>Dirección</strong>Huanuco</p>
+          <p>
+            <a href="https://maps.google.com/?q=Av.+Juan+Velasco+con+Jr.+San+Pedro,+Huanuco,+Peru" 
+               target="_blank" rel="noopener noreferrer">
+              Av. Juan Velasco con Jr. San Pedro
+            </a>
+          </p>
+        </div>
       </div>
 
       <div class="contacto-item">
         <span class="icono">📞</span>
-        <p><strong>Teléfono / WhatsApp</strong>+51 951785785</p>
+        <p><strong>Teléfono / WhatsApp</strong>+51 962727974</p>
       </div>
-
       <div class="contacto-item">
         <span class="icono">📧</span>
-        <p><strong>Correo electrónico</strong>contacto@serpasac.com</p>
+        <p><strong>Correo electrónico</strong>serpaingcivil@gmail.com</p>
       </div>
 
       <div class="contacto-item">
@@ -717,6 +747,17 @@ function mostrarSeccion(id){
   if(seccion){
     seccion.style.display = 'block';
     window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+}
+
+function toggleValor(btn) {
+  const descripcion = btn.nextElementSibling;
+  if (descripcion.style.display === "block") {
+    descripcion.style.display = "none";
+    btn.textContent = "Ver más";
+  } else {
+    descripcion.style.display = "block";
+    btn.textContent = "Ver menos";
   }
 }
 
